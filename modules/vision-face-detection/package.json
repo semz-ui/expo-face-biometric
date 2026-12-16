@@ -1,0 +1,10 @@
+{
+  "name": "vision-face-detection",
+  "version": "0.1.0",
+  "description": "Face detection with Apple's Vision framework",
+  "main": "index.ts",
+  "license": "MIT",
+  "author": "face-biometrics",
+  "homepage": "https://developer.apple.com/documentation/vision",
+  "private": true
+}

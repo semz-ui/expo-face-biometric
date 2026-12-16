@@ -8,7 +8,12 @@
     "scheme": "facebiometrics",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.semz.facebiometrics",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow $(PRODUCT_NAME) to take photos of your face to check whether two photos show the same person. Photos stay on your device."
+      },
+      "appleTeamId": "GZ9HBN7M2Q"
     },
     "android": {
       "adaptiveIcon": {
@@ -17,10 +22,17 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.example.facebiometrics",
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
-      "output": "server",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
@@ -31,6 +43,23 @@
           "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
+        }
+      ],
+      "react-native-fast-tflite",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "# ML Kit finds its components by reflection; R8 full mode breaks the lookup\n# (FaceDetection.getClient() -> NullPointerException at launch).\n-keep class com.google.mlkit.** { *; }\n-keep class com.google.android.gms.internal.mlkit_** { *; }\n-keep class * implements com.google.firebase.components.ComponentRegistrar { *; }\n# Live face detector (Nitro hybrid objects are created from native code).\n-keep class com.margelo.nitro.camera.facedetector.** { *; }"
+          }
+        }
+      ],
+      "expo-asset",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Your location is recorded when you clock in or out."
         }
       ]
     ],
